@@ -1,0 +1,24 @@
+pipeline{
+  agent any
+
+  stages{
+    stage('checkout'){
+      steps {
+          checkout scm
+        }
+    }
+
+    stage('compile'){
+        steps{
+          bat 'if not exist mkdir build'
+          bat 'javac -d build hello.java'
+        }
+    }
+
+    stage('Run'){
+      steps{
+          bat 'java -cp build hello'
+        }
+    }
+ }
+}
