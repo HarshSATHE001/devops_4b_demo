@@ -10,8 +10,8 @@ pipeline{
 
     stage('compile'){
         steps{
-          bat 'if not exist mkdir build'
-          bat 'javac -d build hello.java'
+         
+          bat 'javac  hello.java'
         }
     }
 
